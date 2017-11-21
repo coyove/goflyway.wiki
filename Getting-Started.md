@@ -1,91 +1,67 @@
+## Release
+The client and server of goflyway are combined into a single executable `goflyway`, the tutorial below is based on v1.0.11a and it assumes the server is listening on `1.2.3.4:8100`.
 
-## Build & Run
-Download the binary from [releases](https://github.com/coyove/goflyway/releases), on your sevrer, launch goflyway:
+### Build From Source
+goflyway is written in golang，so [install](https://golang.org/doc/install) the lastest version of golang and export `$GOPATH` and `$GOROOT`, then:
 ```
-./goflyway -k=KEY
-```
-where `KEY` is the password, then at your local run the client to connect:
-```
-./goflyway -up=SERVER_IP:8100 -k=KEY
-```
-set your internet proxy to 127.0.0.1:8100 (HTTP or SOCKS5 protocol) and enjoy.
-
-### Build from source
-Get the lastest release of golang and setup a correct `GOPATH`, then:
-```shell
 go get -u github.com/coyove/goflyway/cmd/goflyway
-cd $GOPATH/bin
-./goflyway -k=KEY
+```
+when finished, goflyway will be compiled into `$GOPATH/bin`, you can add `$GOPATH/bin` into `$PATH` to invoke it directly from the shell.
+
+If you are running it as the client, copy `$GOPATH/src/github.com/coyove/goflyway/chinalist.txt` into the same directory goflyway is running at.
+
+## Run
+Launch the server by `./goflyway -k=KEY` where `KEY` is your password, launch the client by `./goflyway -k=KEY -up="1.2.3.4:8100"` to connect.
+
+Once client is launched, you can set your local proxy to `127.0.0.1:8100` (HTTP or SOCKS5), `8100` is also by default, use `-l=ip:port` or `-p=ip:port` to alter. These two commands are also used by the server to change its own listening address.
+
+## Simple Authentication
+Use `-a username:password` to enable user authenitication (don't forget the colon), then you must provide the username and password to connect to the goflyway client.
+
+## Proxy Mode
+Use `-b=MODE` to set the mode, which can be:
+1. none (no proxy)
+2. iplist (don't proxy Chinese IP)
+3. iplist_l (don't proxy Chinese IP based on local DNS responses)
+4. global (global proxy)
+
+## Partial Encryption
+Use `-partial` to partially encrypt the traffic, first 18kb to be exactly, the rest will be transfered as is. This flag should be turned on at both sides.
+
+## Reverse Proxy
+goflyway is just an HTTP server with special proxy functions, to make it more like a 'real server', you can use `-proxy-pass http://ip:port` to forward the traffic that are not proxy requests to `ip:port`, and obviously, you should have an actual HTTP server listening on `ip:port`.
+
+## Man-In-The-Middle
+Import `ca.pem` into the trusted root certificates store of your system, then use `-up=mitm@1.2.3.4:8100` to enable MITM. MITM doesn't support HTTP2, Websocket and the progess of downloading files (due to `Transfer-Encoding: chunked`), all HTTPS and HTTP data will be sent in plain HTTP requests with some important headers encrypted (like `Cookie`).
+
+### Proxy-n-Proxy
+中间人模式下您可以使用公共的HTTP代理服务器作为前置，以达到加速或隐藏IP的目的。这里我们假设域名example.com已经指向1.2.3.4，服务端监听在8100端口上，则客户端使用以下命令连接：
+```
+-up="[http_username:http_password@]mitm@http_ip:http_port;example.com:8100"
+```
+如果使用cloudflare，服务端需运行在80/8080等[指定端口](https://support.cloudflare.com/hc/en-us/articles/200169156-Which-ports-will-Cloudflare-work-with-)上，客户端使用以下命令连接：
+```
+-up="mitm@example.com:80;example.com"
+```
+`cmd\mitm-relay`下的MITM中继脚本可以部署在BAE、SAE之类的Cloud App Engine上，其本质是一个特殊的HTTP代理服务器，但靠着托管在国内服务器上的优势，达到加速客户端连接服务端速度的目的。以BAE为例，假定域名为`example.duapp.com`，客户端使用命令：
+```
+-up="mitm@example.duapp.com:80;1.2.3.4:8100?X-Forwarded-Url"
 ```
 
-### Use a docker image
-If you want to do it through Docker, run:
-```shell
-make -f docker.Makefile clean build
+## HTTPS Proxy
+goflyway可以使用支持`CONNECT`命令的HTTPS代理服务器作为前置来连接服务端，`HTTP`和`SOCKS5`均支持此方法。客户端使用命令：
+```
+-up="[https_username:https_password@]https_ip:https_port@1.2.3.4:8100"
 ```
 
-Docker image can be built with:
-```shell
-make build_image
-```
+## UDP Relay
+Use `-udp port` to turn on UDP relay (both at client and server side). It is an experimental function which was only tested under Discord, Chrome (QUIC) using SocksCap64/SSTap.
 
-## Console
-There is a simple web console for client built inside goflyway: `http://127.0.0.1:8100/?goflyway-console`.
+goflyway transfers UDP over TCP connections, `-udp-tcp N` will allow using N TCP conns to relay all UDP packets with the same destination (default N = 1), increase this number progressively to tweak the performance.
 
-## UDP
-We have an experimental SOCKS5 UDP relay, turn it on (both at client and server):
-```
-./goflyway YOUR_OTHER_COMMANDS -u 8731
-```
-note that the listening port (`8731` in this example) should be identical at both sides. 
+## Close Connections
+Any TCP connections going idle for more than 20 seconds will be closed, use `-close-after N` to set this number. 
 
-goflyway (only) uses TCP to relay UDP, which is bound to be slow. Use the flag `-udp-tcp N` and increase N progressively (default 1) to tweak the performance.
+Leaving connections open may cause `too many open files` errors, but Windows and Linux both have quite large max open files/handles limit so opening connections shouldn't be an issue, and they will be naturally closed as the target servers disconnect.
 
-UDP relay is only tested under a limited number of programs (Skype, Discord, etc.) using [SocksCap64](https://sourceforge.net/projects/sockscap64/), problem reports are welcome. (BTW, dnscrypt is not working)
-
-## Reverse proxy
-The goflyway server is actually an HTTP server with special proxy functions, so you can indeed use it as a normal HTTP server without problems. Just pass `-proxy-pass http://xxx.xxx.xxx.xxx:xx` to the server and it will act as a reverse proxy.
-```
-     +---------+                          +-----------------+
-     | browser |-.                      .-| your web server |
-     +---------+  \    +----------+    /  +-----------------+
-                   }==>| goflyway |==={   
-+--------------+  /    +----------+    \  +----------------+
-| proxy client |-'                      '-| GFWed websites |
-+--------------+                          +----------------+
-```
-
-## Man-in-the-Middle
-Import `ca.pem` into your system's trusted root certificates store and use `-mitm` to enable main-in-the-middle proxy mode (note it can only be activated when using HTTP proxy). 
-
-With MITM all HTTPS requests will be sent in plain HTTP with body and some important headers encrypted (like `Cookie`). XMPP, Websocket and HTTP2 won't work then.
-
-Since `ca.pem` is public accessible in this repo, trusting it would be quite risky, it is recommended to use `./goflyway -gen-ca` to generate a new ca (then import).
-
-### Use public HTTP proxy as the frontend
-With MITM enabled all traffic between client and server are purely HTTP things, so instead of directly connecting to a goflyway server, we can use an alternative public HTTP proxy as the frontend to hide our server's ip.
-
-There is nothing to change at server side, at local, let's say we have `example.com` pointing to the real ip of our server, launch the client using:
-```
-./goflyway -up=HTTP_PROXY_IP:HTTP_PROXY_PORT -k=KEY -mitm -d example.com:8100
-```
-
-(If others dig your domain, they can still find out the real ip. Try Cloudflare instead)
-
-## Speed
-When comes to speed, goflyway is nearly identical to shadowsocks. But HTTP has (quite large) overheads and goflyway will hardly be faster than those solutions running on their own protocols. (If your ISP deploys QoS, maybe goflyway gets some kinda faster.)
-
-However HTTP is much much easier to write and debug, I think this trade-off is absolutely acceptable. If you need more speed, try KCPTUN, BBR, ServerSpeeder...
-
-## Android
-
-Currently there is no client on Android, here is a workaround:
-
-1. Install [Termux](https://f-droid.org/packages/com.termux/) and launch it
-2. `pkg install golang`
-3. `go run main.go -k=KEY -up=SERVER_IP:8100`
-4. Connect to your WIFI and set its proxy to `127.0.0.1:8100`
-
-Works on my XZP Android 7.0
-
-![](https://github.com/coyove/goflyway/blob/master/.misc/android.jpg?raw=true)
+However on macOS, the number of max open files is 256, which means there is a high chance you would encounter errno 24 frequently. If you don't want to spend great effort on `ulimit -n`, try using command (at client) `-200`. It will keep connections under 200 by closing 'less active' connections, it's an aggressive strategy so use with caution.
