@@ -35,24 +35,21 @@ goflyway is just an HTTP server with special proxy functions, to make it more li
 Import `ca.pem` into the trusted root certificates store of your system, then use `-up=mitm@1.2.3.4:8100` to enable MITM. MITM doesn't support HTTP2, Websocket and the progess of downloading files (due to `Transfer-Encoding: chunked`), all HTTPS and HTTP data will be sent in plain HTTP requests with some important headers encrypted (like `Cookie`).
 
 ### Proxy-n-Proxy
-中间人模式下您可以使用公共的HTTP代理服务器作为前置，以达到加速或隐藏IP的目的。这里我们假设域名example.com已经指向1.2.3.4，服务端监听在8100端口上，则客户端使用以下命令连接：
+Since MITM uses plain HTTP requests, you can use another HTTP proxy in front of it to accelerate, or, to hide your server's IP. Here we assume example.com is pointing to 1.2.3.4, at client, use:
 ```
 -up="[http_username:http_password@]mitm@http_ip:http_port;example.com:8100"
 ```
-如果使用cloudflare，服务端需运行在80/8080等[指定端口](https://support.cloudflare.com/hc/en-us/articles/200169156-Which-ports-will-Cloudflare-work-with-)上，客户端使用以下命令连接：
+If you are using cloudflare, the server has to run on [certian ports](https://support.cloudflare.com/hc/en-us/articles/200169156-Which-ports-will-Cloudflare-work-with-) like 80 or 8080, at client, use:
 ```
 -up="mitm@example.com:80;example.com"
 ```
-`cmd\mitm-relay`下的MITM中继脚本可以部署在BAE、SAE之类的Cloud App Engine上，其本质是一个特殊的HTTP代理服务器，但靠着托管在国内服务器上的优势，达到加速客户端连接服务端速度的目的。以BAE为例，假定域名为`example.duapp.com`，客户端使用命令：
-```
--up="mitm@example.duapp.com:80;1.2.3.4:8100?X-Forwarded-Url"
-```
 
 ## HTTPS Proxy
-goflyway可以使用支持`CONNECT`命令的HTTPS代理服务器作为前置来连接服务端，`HTTP`和`SOCKS5`均支持此方法。客户端使用命令：
+If you have an HTTPS proxy which supports `CONNECT` method, you can also utilize it:
 ```
 -up="[https_username:https_password@]https_ip:https_port@1.2.3.4:8100"
 ```
+note this does not work with MITM.
 
 ## UDP Relay
 Use `-udp port` to turn on UDP relay (both at client and server side). It is an experimental function which was only tested under Discord, Chrome (QUIC) using SocksCap64/SSTap.
