@@ -36,7 +36,7 @@ Import `ca.pem` into the trusted root certificates store of your system, then us
 
 MITM doesn't support HTTP2, Websocket and the progess of downloading files (due to `Transfer-Encoding: chunked`), all HTTPS and HTTP data will be sent in plain HTTP requests with some important headers encrypted (like `Cookie`).
 
-### Proxy-n-Proxy
+### Proxy of Proxy
 Since MITM uses plain HTTP requests, you can use another HTTP proxy in front of it to accelerate, or, to hide your server's IP. Here we assume example.com is pointing to 1.2.3.4, at client, use:
 ```
 -up="[http_username:http_password@]mitm@http_ip:http_port;example.com:8100"
