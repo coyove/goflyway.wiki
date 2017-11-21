@@ -1,1 +1,1 @@
-Welcome to the goflyway wiki! Checkout the details at sidebar.
+Welcome to the goflyway wiki! Checkout the details →
