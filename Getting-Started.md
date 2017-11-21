@@ -41,7 +41,7 @@ Since MITM uses plain HTTP requests, you can use another HTTP proxy in front of 
 ```
 -up="[http_username:http_password@]mitm@http_ip:http_port;example.com:8100"
 ```
-If you are using cloudflare, the server has to run on [certian ports](https://support.cloudflare.com/hc/en-us/articles/200169156-Which-ports-will-Cloudflare-work-with-) like 80 or 8080, at client, use:
+If you are using cloudflare, the server has to run on [certain ports](https://support.cloudflare.com/hc/en-us/articles/200169156-Which-ports-will-Cloudflare-work-with-) like 80 or 8080, at client, use:
 ```
 -up="mitm@example.com:80;example.com"
 ```
