@@ -1,4 +1,4 @@
-shadowsocks-android的内部主要使用到了ss-local等native程序，所以通过文件替换，可以让shadowsocks的安卓客户端使用goflyway。请在releases页面中下载，当前版本v1.0.11g-apk。
+shadowsocks-android的内部主要使用到了ss-local等native程序，通过文件替换，可以让安卓前端的GUI调用goflyway进行代理。请在releases页面中下载，当前版本v1.0.11g-apk。
 
 目前这只是一个实验性质的计划，本身存在很多限制。简单的说只有“服务端”，“远程端口”和“密码”三项设置有用，并且：
 1. 只支持arm64版本
