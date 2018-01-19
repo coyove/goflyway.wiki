@@ -19,10 +19,10 @@ https://github.com/ACL4SSR/ACL4SSR
 | ACL规则 | 动作   | 备注 |
 | ------- | ----- | --- |
 | Pass    | Pass  | 远程DNS响应Pass |
-| M-Pass  | Pass  | 符合规则Pass |
+| M-Pass  | Pass  | 符合规则直接Pass |
 | Proxy   | Proxy | 远程DNS响应Proxy |
-| M-Proxy | Proxy | 符合规则Proxy |
-| Block   | Block | 符合规则Block |
+| M-Proxy | Proxy | 符合规则直接Proxy |
+| Block   | Block | 符合规则直接Block |
 | Private | Pass  | 内网/保留地址 |
 | IPv6    | Proxy | IPv6 |
 | Unknown | Proxy | 本地DNS查询失败，将参考服务端响应 |
