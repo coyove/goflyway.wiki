@@ -11,3 +11,18 @@
 https://github.com/shadowsocks/shadowsocks-libev/blob/master/acl/
 
 https://github.com/ACL4SSR/ACL4SSR
+
+## Web控制台
+
+在Web控制台中可以设置针对特定域名的动作，分为三种：Proxy、Pass和Block。可显示的ACL规则不止三种，但他们最终都会映射到这三个动作上（Private IP默认Pass且不可更改）：
+
+| ACL规则 | 动作   | 备注 |
+| ------- | ----- | --- |
+| Pass    | Pass  | 远程DNS响应Pass |
+| M-Pass  | Pass  | 符合规则Pass |
+| Proxy   | Proxy | 远程DNS响应Proxy |
+| M-Proxy | Proxy | 符合规则Proxy |
+| Block   | Block | 符合规则Block |
+| Private | Pass  | 内网/保留地址 |
+| IPv6    | Proxy | IPv6 |
+| Unknown | Proxy | 本地DNS查询失败，将参考服务端响应 |
