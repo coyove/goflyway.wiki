@@ -14,7 +14,7 @@ https://github.com/ACL4SSR/ACL4SSR
 
 ## Web控制台
 
-在Web控制台中可以设置针对特定域名的动作，分为三种：Proxy、Pass和Block。可显示的ACL规则不止三种，但他们最终都会映射到这三个动作上（Private IP默认Pass且不可更改）：
+在Web控制台中可以设置针对特定域名的动作，分为三种：Proxy、Pass和Block。可显示的ACL规则不止三种，但他们最终都会映射到这三个动作上：
 
 | ACL规则 | 动作   | 备注 |
 | ------- | ----- | --- |
@@ -26,3 +26,5 @@ https://github.com/ACL4SSR/ACL4SSR
 | Private | Pass  | 内网/保留地址 |
 | IPv6    | Proxy | IPv6 |
 | Unknown | Proxy | 本地DNS查询失败，将参考服务端响应 |
+
+Private默认Pass且不可更改。当服务端DNS查询失败的时候会返回127.0.0.1强制客户端直连。
