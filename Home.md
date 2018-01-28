@@ -4,6 +4,10 @@
 
 当前Android发布版本: `v1.1.0a-apk`
 
+自v1.0.11g开始goflyway的命令行参数已基本定型，参数名相较之前版本变化较大，本wiki不包含这些旧命令。
+
+----
+
 [Getting Started](https://github.com/coyove/goflyway/wiki/Getting-Started)
 
 The english wiki is very out dated, whoever wants to contribute is welcome.
