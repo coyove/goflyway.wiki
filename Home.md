@@ -3,3 +3,7 @@
 [Getting Started](https://github.com/coyove/goflyway/wiki/Getting-Started)
 
 The english wiki is very out dated, whoever wants to contribute is welcome.
+
+Current release: v1.1.0a
+
+Current Android release: v1.1.0a-apk
