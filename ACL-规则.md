@@ -1,5 +1,3 @@
-:exclamation: gdev only
-
 目前goflyway的代码已基本兼容shadowsocks所用的ACL路由规则，使用命令`-acl <acl_config>`开启。
 
 需要注意的是goflyway默认打开`[remote_dns]`，如果需要禁止该功能，需要在文件中显式加上`[local_dns]`。
@@ -14,7 +12,7 @@ https://github.com/ACL4SSR/ACL4SSR
 
 ## Web控制台
 
-在Web控制台中可以设置针对特定域名的动作，分为三种：Proxy、Pass和Block。可显示的ACL规则不止三种，但他们最终都会映射到这三个动作上：
+在Web控制台中可以设置针对特定域名的动作规则，分别为Proxy、Pass和Block。所有的ACL规则最终都会映射到这三个动作规则上：
 
 | ACL规则 | 动作   | 备注 |
 | ------- | ----- | --- |
