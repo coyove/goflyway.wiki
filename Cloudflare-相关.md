@@ -5,7 +5,7 @@
 cf标记不过是上述的简写而已。ws命令的含义为：
 ```
 ws://a_host:a_port/b_host:b_port
-连接a_host，其会转发我们连接b_host的请求
+使用websocket协议连接a_host，其会转发我们连接b_host的请求
 ```
 
 在gdev分支下，android端亦已支持cloudflare的连接，但是因为该客户端本质只是修改了ss的安装包，所以从ui上并不能直接体现出相关设置。若要使用，请遵循以下步骤：
