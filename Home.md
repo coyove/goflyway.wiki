@@ -12,7 +12,7 @@
 
 The english wiki is very out dated, whoever wants to contribute is welcome.
 
-Current release: `v1.1.0a`
+Current release: `v1.2.0a`
 
 Wiki version: `v1.0.11a`
 
