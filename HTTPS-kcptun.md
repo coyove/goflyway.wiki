@@ -8,4 +8,4 @@
 ## HTTPS
 传入`-U https`命令让goflyway底层使用https协议传输。使用该命令后goflyway仍会在此基础上二次加密数据流，所以会有性能浪费。该命令的主要意义是可以让服务端使用HTTPS反代。
 
-服务端启动需要同目录下存在ca.pem和key.pem，或者可以使用`-autocert www.abc.com`通过LE自动获得证书。
+服务端启动需要同目录下存在ca.pem和key.pem，或者可以使用`-autocert www.abc.com`通过LE自动获得证书，注意在这种情况下goflyway会自动监听443和80端口，不可更改。
