@@ -2,7 +2,7 @@
 
 需要注意的是goflyway默认查询远程DNS，即`[remote_dns]`，如果需要禁止该功能，需要在文件中显式加上`[local_dns]`。
 
-服务端不支持该项功能。
+服务端支持`[outbound_block_list]`。
 
 一些ACL资源：
 
